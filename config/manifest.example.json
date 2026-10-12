@@ -1,0 +1,21 @@
+{
+  "_nota": "Lista de paquetes descargables. Rellena url y sha256 con los modelos que elijas. Copia como config/manifest.json.",
+  "paquetes": [
+    {
+      "id": "nmt-es-fr",
+      "tipo": "nmt",
+      "par": "es-fr",
+      "url": "",
+      "sha256": "",
+      "destino": "modelos/nmt/es-fr.zip"
+    },
+    {
+      "id": "voz-fr",
+      "tipo": "tts",
+      "idioma": "fr",
+      "url": "",
+      "sha256": "",
+      "destino": "modelos/tts/fr.onnx"
+    }
+  ]
+}

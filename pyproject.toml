@@ -1,0 +1,28 @@
+[project]
+name = "traductor-offline-fr"
+version = "0.1.0"
+description = "Traductor de voz en vivo, 100% offline, a francés (Raspberry Pi o PC)"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["numpy", "pyyaml", "sounddevice"]
+
+[project.optional-dependencies]
+nmt = ["ctranslate2", "transformers", "sentencepiece"]
+argos = ["argostranslate"]
+llm = ["llama-cpp-python"]
+pi = ["gpiozero"]
+dev = ["pytest"]
+
+[project.scripts]
+traductor = "traductor.main:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]

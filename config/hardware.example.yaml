@@ -1,0 +1,21 @@
+# Copia este archivo como config/hardware.yaml y ajústalo a tus componentes.
+# "auto" detecta si corre en una Raspberry Pi o en un PC.
+plataforma: auto          # auto | pc | pi
+
+audio:
+  frecuencia: 16000       # Hz que se envían al reconocimiento de voz
+  mic: null               # parte del nombre del dispositivo (ej. "ReSpeaker"); null = predeterminado
+  parlante: null          # parte del nombre del dispositivo de salida; null = predeterminado
+
+pantalla:
+  tipo: consola           # consola (prototipo); pygame llegará en la fase 3
+  ancho: 800
+  alto: 480
+
+# Pines BCM de la Raspberry Pi (ver hardware/pinout.md). Botón a GND con pull-up interno.
+gpio:
+  ptt: 17
+  menu: 27
+  vol_mas: 22
+  vol_menos: 23
+  led: 24                 # null si no hay LED

@@ -1,0 +1,30 @@
+{
+  "idioma_origen": null,
+  "idioma_destino": "fr",
+  "modo": "rapido",
+  "registro": "vous",
+  "contexto_frases": 4,
+  "modelos": {
+    "stt": {
+      "ejecutable": "",
+      "modelo": ""
+    },
+    "nmt": {
+      "motor": "ctranslate2",
+      "pares": {
+        "es-fr": ""
+      }
+    },
+    "llm": {
+      "modelo": "",
+      "hilos": 4,
+      "max_tokens": 96
+    },
+    "tts": {
+      "ejecutable": "",
+      "voces": {
+        "fr": ""
+      }
+    }
+  }
+}

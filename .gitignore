@@ -1,0 +1,34 @@
+# --- Datos locales / privados: NUNCA se suben ---
+config/config.json
+config/hardware.yaml
+config/manifest.json
+grabaciones/
+logs/
+*.log
+.env
+.env.*
+
+# --- Modelos y audio (pesan mucho y tienen sus propias licencias) ---
+modelos/
+models/
+*.gguf
+*.onnx
+*.onnx.json
+*.bin
+*.pt
+*.safetensors
+*.wav
+*.mp3
+*.flac
+*.ogg
+!tests/data/*.wav
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
