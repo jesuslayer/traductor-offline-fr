@@ -13,6 +13,13 @@ Mic ─► voz a texto ─► traducción (NMT rápido o LLM) ─► texto a voz
                  └────────────► Pantalla (original + traducción)
 ```
 
+## ¿Quién puede usarlo?
+
+Cualquiera con un PC con Python 3.10 o superior, o con una Raspberry Pi 5 con
+micrófono y parlante. Tienes que descargar tú los modelos (voz a texto, traducción y, si
+quieres, un LLM en formato GGUF) e indicar sus rutas en la configuración. Una vez
+instalado funciona sin internet. **Nivel: intermedio a avanzado.**
+
 ## Modos
 
 | Modo | Traducción | Para qué |
