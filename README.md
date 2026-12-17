@@ -1,8 +1,12 @@
 # Traductor offline a francés (con LLM local)
 
-Dispositivo de bolsillo que escucha tu voz, la traduce **al francés** y la dice en voz alta,
-**sin internet**. Funciona en una Raspberry Pi 5 (mic + pantalla + parlante) y también en
-un PC para desarrollar.
+Traductor de voz que escucha, traduce **al francés** y lo dice en voz alta, **sin internet**.
+Hoy se usa en un PC. Está pensado para convertirse en un dispositivo de bolsillo con una
+Raspberry Pi 5 (mic + pantalla + parlante), pero esa adaptación **todavía está en desarrollo**.
+
+> **Estado:** prototipo en desarrollo. La versión para PC está implementada (pipeline
+> completo con pruebas automáticas); la versión para Raspberry Pi 5, la interfaz en
+> pantalla y la carcasa son fases siguientes.
 
 Lo que lo diferencia de otros traductores offline: puede usar un **LLM local** que
 recuerda la conversación, corrige errores del reconocimiento de voz y respeta el trato
@@ -15,8 +19,8 @@ Mic ─► voz a texto ─► traducción (NMT rápido o LLM) ─► texto a voz
 
 ## ¿Quién puede usarlo?
 
-Cualquiera con un PC con Python 3.10 o superior, o con una Raspberry Pi 5 con
-micrófono y parlante. Tienes que descargar tú los modelos (voz a texto, traducción y, si
+Cualquiera con un PC con Python 3.10 o superior, micrófono y parlante (la Raspberry Pi 5
+todavía no está soportada). Tienes que descargar tú los modelos (voz a texto, traducción y, si
 quieres, un LLM en formato GGUF) e indicar sus rutas en la configuración. Una vez
 instalado funciona sin internet. **Nivel: intermedio a avanzado.**
 
