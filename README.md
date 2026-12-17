@@ -1,43 +1,47 @@
-# Traductor offline a francés (con LLM local)
+**English** | [Español](README.es.md)
 
-Traductor de voz que escucha, traduce **al francés** y lo dice en voz alta, **sin internet**.
-Hoy se usa en un PC. Está pensado para convertirse en un dispositivo de bolsillo con una
-Raspberry Pi 5 (mic + pantalla + parlante), pero esa adaptación **todavía está en desarrollo**.
+# Offline translator to French (with a local LLM)
 
-> **Estado:** prototipo en desarrollo. La versión para PC está implementada (pipeline
-> completo con pruebas automáticas); la versión para Raspberry Pi 5, la interfaz en
-> pantalla y la carcasa son fases siguientes.
+A voice translator that listens, translates **into French** and says it out loud, **without internet**.
+Today it runs on a PC. It is meant to become a pocket device with a
+Raspberry Pi 5 (mic + screen + speaker), but that adaptation is **still in development**.
 
-Lo que lo diferencia de otros traductores offline: puede usar un **LLM local** que
-recuerda la conversación, corrige errores del reconocimiento de voz y respeta el trato
-*tu / vous*.
+> **Status:** prototype in development. The PC version is implemented (complete
+> pipeline with automated tests); the Raspberry Pi 5 version, the on-screen interface and the
+> enclosure are later phases.
+
+What sets it apart from other offline translators: it can use a **local LLM** that
+remembers the conversation, corrects speech-recognition errors and respects the
+*tu / vous* form of address.
+
+The console prompts and some of the docs are in Spanish.
 
 ```
-Mic ─► voz a texto ─► traducción (NMT rápido o LLM) ─► texto a voz ─► Parlante
-                 └────────────► Pantalla (original + traducción)
+Mic ─► speech-to-text ─► translation (fast NMT or LLM) ─► text-to-speech ─► Speaker
+                    └────────────► Screen (original + translation)
 ```
 
-## ¿Quién puede usarlo?
+## Who can use it?
 
-Cualquiera con un PC con Python 3.10 o superior, micrófono y parlante (la Raspberry Pi 5
-todavía no está soportada). Tienes que descargar tú los modelos (voz a texto, traducción y, si
-quieres, un LLM en formato GGUF) e indicar sus rutas en la configuración. Una vez
-instalado funciona sin internet. **Nivel: intermedio a avanzado.**
+Anyone with a PC with Python 3.10 or higher, a microphone and a speaker (the Raspberry Pi 5
+is not supported yet). You have to download the models yourself (speech-to-text, translation and, if
+you want, an LLM in GGUF format) and set their paths in the configuration. Once
+installed it works without internet. **Level: intermediate to advanced.**
 
-## Modos
+## Modes
 
-| Modo | Traducción | Para qué |
+| Mode | Translation | What it is for |
 |---|---|---|
-| `rapido` | Modelo de traducción neuronal (CTranslate2 o Argos) | Conversación en vivo |
-| `calidad` | LLM local (llama.cpp, formato GGUF) | Frases importantes, con contexto |
-| `hibrido` | NMT habla al instante y el LLM mejora el texto en pantalla | Lo mejor de ambos |
+| `rapido` | Neural translation model (CTranslate2 or Argos) | Live conversation |
+| `calidad` | Local LLM (llama.cpp, GGUF format) | Important sentences, with context |
+| `hibrido` | NMT speaks instantly and the LLM improves the on-screen text | The best of both |
 
-## Modelos: los eliges tú
+## Models: you choose them
 
-El proyecto **no incluye ni impone ningún modelo**. En `config/config.json` hay un hueco
-para cada uno; pon la ruta del modelo que prefieras. Ver [docs/modelos.md](docs/modelos.md).
+The project **does not include or impose any model**. In `config/config.json` there is a slot
+for each one; put in the path of the model you prefer. See [docs/modelos.md](docs/modelos.md) (in Spanish).
 
-## Instalación rápida (PC)
+## Quick install (PC)
 
 ```bash
 python -m venv .venv && .venv/bin/activate        # Windows: .venv\Scripts\activate
@@ -48,32 +52,32 @@ cp config/hardware.example.yaml config/hardware.yaml
 python -m traductor
 ```
 
-En la consola: **Enter** empieza a escuchar, **Enter** otra vez traduce. `m` = menú
-(cambiar idioma principal o modo), `+`/`-` = volumen, `q` = salir.
+In the console: **Enter** starts listening, **Enter** again translates. `m` = menu
+(change main language or mode), `+`/`-` = volume, `q` = quit.
 
 ## Hardware
 
-- Lista de materiales: [hardware/BOM.md](hardware/BOM.md)
-- Cableado y pines: [hardware/pinout.md](hardware/pinout.md)
-- Diagnóstico del montaje: `python scripts/check_hardware.py`
+- Bill of materials: [hardware/BOM.md](hardware/BOM.md)
+- Wiring and pins: [hardware/pinout.md](hardware/pinout.md)
+- Assembly diagnostics: `python scripts/check_hardware.py`
 
-## Herramientas
+## Tools
 
-| Script | Qué hace |
+| Script | What it does |
 |---|---|
-| `scripts/check_hardware.py` | Lista audio, mide el mic, prueba el parlante y los botones |
-| `scripts/bench.py frase.wav` | Latencia por etapa; comprueba el objetivo de ≤ 4 s |
-| `scripts/gestor_paquetes.py` | Descarga/borra idiomas y voces del `manifest.json` con verificación SHA-256 |
-| `scripts/privacy_check.py` | Hook pre-commit que bloquea datos personales, tokens, audios y modelos |
+| `scripts/check_hardware.py` | Lists audio, measures the mic, tests the speaker and the buttons |
+| `scripts/bench.py frase.wav` | Latency per stage; checks the target of ≤ 4 s |
+| `scripts/gestor_paquetes.py` | Downloads/deletes languages and voices from `manifest.json` with SHA-256 verification |
+| `scripts/privacy_check.py` | Pre-commit hook that blocks personal data, tokens, audio files and models |
 
-## Contribuir
+## Contributing
 
 ```bash
 python scripts/install_hooks.py   # activa el control de privacidad antes de cada commit
 pytest
 ```
 
-## Licencia
+## License
 
-Código bajo [MIT](LICENSE). Cada modelo que uses tiene su propia licencia: revísala antes
-de redistribuirlo.
+Code under [MIT](LICENSE). Each model you use has its own license: check it before
+redistributing it.
